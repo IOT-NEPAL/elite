@@ -1,0 +1,492 @@
+/* AccessiVerse - Voice Control Styles */
+
+/* Voice Control Panel Enhancements */
+.voice-panel {
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.voice-panel .voice-content {
+    position: relative;
+}
+
+.voice-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+    border-radius: 12px;
+    z-index: -1;
+}
+
+/* Enhanced Voice Status */
+.voice-status {
+    position: relative;
+    overflow: hidden;
+}
+
+.voice-status::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 2s infinite;
+}
+
+.status-indicator {
+    position: relative;
+    z-index: 2;
+}
+
+.status-indicator.listening {
+    animation: listeningPulse 1s ease-in-out infinite;
+}
+
+.status-indicator.speaking {
+    animation: speakingPulse 0.8s ease-in-out infinite;
+}
+
+.status-indicator.processing {
+    animation: processingSpin 1s linear infinite;
+}
+
+/* Voice Button Animations */
+.voice-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-normal);
+}
+
+.voice-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.voice-btn:hover::before {
+    left: 100%;
+}
+
+.voice-btn.primary.active {
+    animation: activePulse 1s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+}
+
+.voice-btn.secondary.active {
+    animation: activePulse 1s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+}
+
+/* Command Tags */
+.command-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.command-tag {
+    background: rgba(255, 255, 255, 0.2);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: 12px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.command-tag::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.3s;
+}
+
+.command-tag:hover::before {
+    left: 100%;
+}
+
+.command-tag:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Voice Recognition Feedback */
+.voice-feedback {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--white);
+    padding: var(--space-lg) var(--space-xl);
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    z-index: 10000;
+    opacity: 0;
+    transition: all var(--transition-normal);
+    backdrop-filter: blur(10px);
+}
+
+.voice-feedback.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.voice-feedback.success {
+    background: rgba(16, 185, 129, 0.9);
+}
+
+.voice-feedback.error {
+    background: rgba(239, 68, 68, 0.9);
+}
+
+.voice-feedback.info {
+    background: rgba(59, 130, 246, 0.9);
+}
+
+/* Voice Waveform */
+.voice-waveform {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 40px;
+    margin: var(--space-md) 0;
+}
+
+.wave-bar {
+    width: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+    animation: waveBar 1s ease-in-out infinite;
+}
+
+.wave-bar:nth-child(1) { animation-delay: 0s; height: 20px; }
+.wave-bar:nth-child(2) { animation-delay: 0.1s; height: 30px; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s; height: 25px; }
+.wave-bar:nth-child(4) { animation-delay: 0.3s; height: 35px; }
+.wave-bar:nth-child(5) { animation-delay: 0.4s; height: 28px; }
+.wave-bar:nth-child(6) { animation-delay: 0.5s; height: 32px; }
+.wave-bar:nth-child(7) { animation-delay: 0.6s; height: 26px; }
+.wave-bar:nth-child(8) { animation-delay: 0.7s; height: 38px; }
+.wave-bar:nth-child(9) { animation-delay: 0.8s; height: 24px; }
+.wave-bar:nth-child(10) { animation-delay: 0.9s; height: 30px; }
+
+/* Voice Commands List */
+.voice-commands-list {
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: var(--space-sm);
+}
+
+.voice-commands-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.voice-commands-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.voice-commands-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+.voice-commands-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.command-category {
+    margin-bottom: var(--space-lg);
+}
+
+.command-category h5 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.command-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+/* Voice Settings */
+.voice-settings {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.setting-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+    font-size: 0.9rem;
+}
+
+.setting-group label {
+    min-width: 60px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.setting-group input[type="range"] {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.setting-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--white);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.setting-group input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--white);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.setting-group span {
+    min-width: 40px;
+    text-align: right;
+    font-weight: 600;
+    color: var(--white);
+    font-size: 0.8rem;
+}
+
+/* Voice Recognition States */
+.voice-recognition-active .voice-panel {
+    animation: voicePanelGlow 2s ease-in-out infinite;
+}
+
+.voice-recognition-active .status-indicator {
+    animation: voiceStatusActive 1s ease-in-out infinite;
+}
+
+.voice-recognition-error .voice-panel {
+    animation: voicePanelError 0.5s ease-in-out;
+}
+
+.voice-recognition-success .voice-panel {
+    animation: voicePanelSuccess 0.5s ease-in-out;
+}
+
+/* Accessibility Enhancements */
+.voice-panel:focus-within {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.voice-btn:focus {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+}
+
+/* High Contrast Mode */
+.high-contrast .voice-panel {
+    background: var(--gray-900);
+    border: 2px solid var(--white);
+}
+
+.high-contrast .voice-btn.primary {
+    background: var(--white);
+    color: var(--gray-900);
+}
+
+.high-contrast .voice-btn.secondary {
+    background: var(--gray-800);
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .voice-panel,
+    .voice-btn,
+    .status-indicator,
+    .pulse-ring,
+    .command-tag {
+        animation: none;
+        transition: none;
+    }
+    
+    .voice-btn::before,
+    .command-tag::before {
+        display: none;
+    }
+}
+
+/* Animations */
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+@keyframes listeningPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+    }
+}
+
+@keyframes speakingPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+    }
+    50% {
+        transform: scale(1.2);
+        box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+    }
+}
+
+@keyframes processingSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes activePulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.8);
+    }
+}
+
+@keyframes waveBar {
+    0%, 100% {
+        transform: scaleY(0.5);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+@keyframes voicePanelGlow {
+    0%, 100% {
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    50% {
+        box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+    }
+}
+
+@keyframes voiceStatusActive {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes voicePanelError {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes voicePanelSuccess {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .voice-panel {
+        width: calc(100vw - 2rem);
+        right: -100vw;
+    }
+    
+    .voice-panel.open {
+        right: 1rem;
+    }
+    
+    .voice-controls {
+        flex-direction: column;
+    }
+    
+    .command-tags {
+        justify-content: center;
+    }
+    
+    .setting-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-sm);
+    }
+    
+    .setting-group label {
+        min-width: auto;
+    }
+    
+    .setting-group span {
+        text-align: left;
+    }
+}

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Face Tracker - Accessible Web Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+</head>
+<body>
+    <!-- Skip to main content link for screen readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Accessibility Toolbar -->
+    <div id="accessibility-toolbar" class="accessibility-toolbar" role="toolbar" aria-label="Accessibility Options">
+        <button id="high-contrast-toggle" class="toolbar-btn" aria-label="Toggle high contrast mode">
+            <i class="fas fa-adjust"></i>
+            <span>High Contrast</span>
+        </button>
+        <button id="large-text-toggle" class="toolbar-btn" aria-label="Toggle large text">
+            <i class="fas fa-text-height"></i>
+            <span>Large Text</span>
+        </button>
+        <button id="screen-reader-toggle" class="toolbar-btn" aria-label="Toggle screen reader mode">
+            <i class="fas fa-volume-up"></i>
+            <span>Screen Reader</span>
+        </button>
+        <button id="keyboard-nav-toggle" class="toolbar-btn" aria-label="Toggle keyboard navigation">
+            <i class="fas fa-keyboard"></i>
+            <span>Keyboard Nav</span>
+        </button>
+        <button id="dyslexia-toggle" class="toolbar-btn" aria-label="Toggle dyslexia-friendly font">
+            <i class="fas fa-font"></i>
+            <span>Dyslexia Font</span>
+        </button>
+        <button id="motion-reduce-toggle" class="toolbar-btn" aria-label="Reduce motion">
+            <i class="fas fa-pause"></i>
+            <span>Reduce Motion</span>
+        </button>
+        <button id="settings-toggle" class="toolbar-btn" aria-label="Open accessibility settings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <div class="nav-brand">
+                <h1><i class="fas fa-universal-access"></i> AccessibleWeb</h1>
+            </div>
+            <ul class="nav-menu" role="menubar">
+                <li role="none"><a href="#home" role="menuitem" class="nav-link">Home</a></li>
+                <li role="none"><a href="#features" role="menuitem" class="nav-link">Features</a></li>
+                <li role="none"><a href="#face-tracker" role="menuitem" class="nav-link">Face Tracker</a></li>
+                <li role="none"><a href="#tools" role="menuitem" class="nav-link">Tools</a></li>
+                <li role="none"><a href="#contact" role="menuitem" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content" role="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <h1 id="hero-title" class="hero-title">
+                    <span class="highlight">Enhanced</span> Face Tracking
+                    <br>With <span class="highlight">Emotion Detection</span>
+                </h1>
+                <p class="hero-description">
+                    Advanced facial tracking technology with real-time emotion detection, 
+                    perfect for accessibility and hands-free interaction.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="scrollToFaceTracker()" aria-describedby="start-tracking-desc">
+                        Start Tracking
+                        <i class="fas fa-play" aria-hidden="true"></i>
+                    </button>
+                    <p id="start-tracking-desc" class="sr-only">Begin face tracking with emotion detection</p>
+                    <button class="btn btn-secondary" onclick="scrollToFeatures()" aria-describedby="learn-features-desc">
+                        Learn More
+                        <i class="fas fa-info-circle" aria-hidden="true"></i>
+                    </button>
+                    <p id="learn-features-desc" class="sr-only">Discover more about face tracking features</p>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="tracking-preview">
+                    <div class="preview-camera">
+                        <i class="fas fa-video"></i>
+                        <span>Live Camera Feed</span>
+                    </div>
+                    <div class="preview-features">
+                        <div class="feature-indicator">
+                            <i class="fas fa-smile"></i>
+                            <span>Emotion Detection</span>
+                        </div>
+                        <div class="feature-indicator">
+                            <i class="fas fa-eye"></i>
+                            <span>Eye Tracking</span>
+                        </div>
+                        <div class="feature-indicator">
+                            <i class="fas fa-mouse-pointer"></i>
+                            <span>Cursor Control</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Face Tracker Section -->
+        <section id="face-tracker" class="face-tracker-section" aria-labelledby="face-tracker-title">
+            <div class="container">
+                <h2 id="face-tracker-title" class="section-title">Live Face Tracking</h2>
+                
+                <!-- Tracking Controls -->
+                <div class="tracking-controls">
+                    <button id="start-tracking-btn" class="btn btn-primary" onclick="startTracking()">
+                        <i class="fas fa-play"></i>
+                        Start Tracking
+                    </button>
+                    <button id="stop-tracking-btn" class="btn btn-secondary" onclick="stopTracking()" disabled>
+                        <i class="fas fa-stop"></i>
+                        Stop Tracking
+                    </button>
+                    <button id="toggle-emotion-btn" class="btn btn-outline" onclick="toggleEmotionDisplay()">
+                        <i class="fas fa-smile"></i>
+                        <span id="emotion-toggle-text">Hide Emotions</span>
+                    </button>
+                    <button id="toggle-features-btn" class="btn btn-outline" onclick="toggleFeaturesDisplay()">
+                        <i class="fas fa-eye"></i>
+                        <span id="features-toggle-text">Hide Features</span>
+                    </button>
+                </div>
+
+                <!-- Main Tracking Display -->
+                <div class="tracking-display">
+                    <div class="camera-container">
+                        <div id="camera-feed" class="camera-feed">
+                            <div class="camera-placeholder">
+                                <i class="fas fa-video"></i>
+                                <p>Camera feed will appear here</p>
+                                <p class="camera-instructions">Click "Start Tracking" to begin</p>
+                            </div>
+                        </div>
+                        <div class="camera-overlay">
+                            <div id="cursor-indicator" class="cursor-indicator" style="display: none;">
+                                <div class="cursor-circle"></div>
+                                <div class="cursor-pulse"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tracking Data Panel -->
+                    <div class="tracking-data-panel">
+                        <div class="data-section">
+                            <h3><i class="fas fa-smile"></i> Emotion Detection</h3>
+                            <div class="emotion-display">
+                                <div id="current-emotion" class="emotion-value">Neutral</div>
+                                <div id="emotion-confidence" class="confidence-value">0.00</div>
+                            </div>
+                            <div class="emotion-bar">
+                                <div id="emotion-progress" class="emotion-progress"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="data-section">
+                            <h3><i class="fas fa-eye"></i> Eye Tracking</h3>
+                            <div class="metric-row">
+                                <span>Eye Aspect Ratio:</span>
+                                <span id="eye-ratio">0.000</span>
+                            </div>
+                            <div class="metric-row">
+                                <span>Blink Count:</span>
+                                <span id="blink-count">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="data-section">
+                            <h3><i class="fas fa-comment"></i> Mouth Tracking</h3>
+                            <div class="metric-row">
+                                <span>Mouth Aspect Ratio:</span>
+                                <span id="mouth-ratio">0.000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="data-section">
+                            <h3><i class="fas fa-compass"></i> Head Pose</h3>
+                            <div class="pose-metrics">
+                                <div class="pose-metric">
+                                    <span>Pitch:</span>
+                                    <span id="pitch-value">0°</span>
+                                </div>
+                                <div class="pose-metric">
+                                    <span>Yaw:</span>
+                                    <span id="yaw-value">0°</span>
+                                </div>
+                                <div class="pose-metric">
+                                    <span>Roll:</span>
+                                    <span id="roll-value">0°</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status and Instructions -->
+                <div class="tracking-status">
+                    <div id="tracking-status" class="status-message">
+                        <i class="fas fa-info-circle"></i>
+                        Ready to start tracking
+                    </div>
+                    <div class="instructions">
+                        <h4>Instructions:</h4>
+                        <ul>
+                            <li>Position your face in front of the camera</li>
+                            <li>Ensure good lighting for better detection</li>
+                            <li>Move your head to control the cursor</li>
+                            <li>Facial expressions will be detected in real-time</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features" aria-labelledby="features-title">
+            <div class="container">
+                <h2 id="features-title" class="section-title">Advanced Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card" tabindex="0" role="article" aria-labelledby="feature-emotion-title">
+                        <div class="feature-icon">
+                            <i class="fas fa-smile" aria-hidden="true"></i>
+                        </div>
+                        <h3 id="feature-emotion-title">Emotion Detection</h3>
+                        <ul>
+                            <li>Real-time emotion recognition</li>
+                            <li>7 basic emotions supported</li>
+                            <li>Confidence scoring</li>
+                            <li>Visual emotion indicators</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card" tabindex="0" role="article" aria-labelledby="feature-tracking-title">
+                        <div class="feature-icon">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </div>
+                        <h3 id="feature-tracking-title">Facial Tracking</h3>
+                        <ul>
+                            <li>468 facial landmarks</li>
+                            <li>Eye aspect ratio monitoring</li>
+                            <li>Mouth movement detection</li>
+                            <li>Head pose estimation</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card" tabindex="0" role="article" aria-labelledby="feature-cursor-title">
+                        <div class="feature-icon">
+                            <i class="fas fa-mouse-pointer" aria-hidden="true"></i>
+                        </div>
+                        <h3 id="feature-cursor-title">Cursor Control</h3>
+                        <ul>
+                            <li>Nose tip tracking</li>
+                            <li>Smooth cursor movement</li>
+                            <li>Jitter reduction</li>
+                            <li>Real-time positioning</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card" tabindex="0" role="article" aria-labelledby="feature-accessibility-title">
+                        <div class="feature-icon">
+                            <i class="fas fa-universal-access" aria-hidden="true"></i>
+                        </div>
+                        <h3 id="feature-accessibility-title">Accessibility</h3>
+                        <ul>
+                            <li>Hands-free navigation</li>
+                            <li>Motor disability support</li>
+                            <li>Voice feedback options</li>
+                            <li>Customizable settings</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <h2 id="contact-title" class="section-title">Get in Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>We're here to help</h3>
+                        <p>Have questions about the face tracking features or need support? We're here to assist you.</p>
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <span>support@accessibleweb.com</span>
+                            </div>
+                            <div class="contact-method">
+                                <i class="fas fa-phone" aria-hidden="true"></i>
+                                <span>+1 (555) 123-4567</span>
+                            </div>
+                            <div class="contact-method">
+                                <i class="fas fa-comments" aria-hidden="true"></i>
+                                <span>Live Chat Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AccessibleWeb</h3>
+                    <p>Making the web accessible for everyone, everywhere.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#face-tracker">Face Tracker</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AccessibleWeb. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Screen Reader Announcements -->
+    <div id="announcements" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Loading Indicator -->
+    <div id="loading" class="loading" aria-hidden="true">
+        <div class="spinner"></div>
+        <p>Loading face tracking features...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='face-tracker.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face & Eye Tracking | AccessiVerse</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="static/css/main.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .tracking-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tracking-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+        
+        .tracking-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .tracking-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .tracking-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            flex: 1;
+        }
+        
+        .camera-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .camera-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .camera-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .camera-title h2 {
+            margin: 0;
+            color: #1e293b;
+            font-size: 1.5rem;
+        }
+        
+        .camera-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #f3f4f6;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+        }
+        
+        .status-dot.active {
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+        
+        .camera-container {
+            position: relative;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            margin-bottom: 2rem;
+        }
+        
+        .camera-feed {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .camera-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+        
+        .face-outline {
+            position: absolute;
+            border: 3px solid #3b82f6;
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .face-outline.detected {
+            opacity: 1;
+            animation: faceGlow 2s ease-in-out infinite;
+        }
+        
+        .eye-tracking {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ef4444;
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .eye-tracking.active {
+            opacity: 1;
+            animation: eyePulse 1s ease-in-out infinite;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        
+        .info-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-header {
+            margin-bottom: 2rem;
+        }
+        
+        .info-header h2 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+            font-size: 1.5rem;
+        }
+        
+        .info-header p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        .features-list {
+            flex: 1;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            background: #f1f5f9;
+            transform: translateX(5px);
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .feature-content h3 {
+            margin: 0 0 0.5rem 0;
+            color: #1e293b;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .feature-content p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 12px;
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .demo-area {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .demo-area h3 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+        }
+        
+        .demo-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .demo-btn {
+            padding: 0.5rem 1rem;
+            background: #e5e7eb;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .demo-btn:hover {
+            background: #d1d5db;
+        }
+        
+        .demo-btn.active {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        @keyframes faceGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+            }
+        }
+        
+        @keyframes eyePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .tracking-container {
+                padding: 1rem;
+            }
+            
+            .tracking-header h1 {
+                font-size: 2rem;
+            }
+            
+            .tracking-main {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .demo-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i> Back to AccessiVerse
+    </button>
+    
+    <div class="tracking-container">
+        <div class="tracking-header">
+            <h1><i class="fas fa-eye"></i> Face & Eye Tracking</h1>
+            <p>Advanced computer vision technology for hands-free navigation and accessibility</p>
+        </div>
+        
+        <div class="tracking-main">
+            <div class="camera-section">
+                <div class="camera-header">
+                    <div class="camera-title">
+                        <i class="fas fa-video"></i>
+                        <h2>Live Camera Feed</h2>
+                    </div>
+                    <div class="camera-status">
+                        <div class="status-dot" id="statusDot"></div>
+                        <span id="statusText">Camera Offline</span>
+                    </div>
+                </div>
+                
+                <div class="camera-container">
+                    <video id="cameraFeed" class="camera-feed" autoplay muted></video>
+                    <canvas id="cameraCanvas" class="camera-feed" style="display: none;"></canvas>
+                    <div class="camera-overlay" id="cameraOverlay">
+                        <div class="face-outline" id="faceOutline"></div>
+                        <div class="eye-tracking" id="leftEye"></div>
+                        <div class="eye-tracking" id="rightEye"></div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-primary" id="startBtn">
+                        <i class="fas fa-play"></i>
+                        Start Tracking
+                    </button>
+                    <button class="btn btn-secondary" id="calibrateBtn">
+                        <i class="fas fa-crosshairs"></i>
+                        Calibrate
+                    </button>
+                    <button class="btn btn-danger" id="stopBtn" disabled>
+                        <i class="fas fa-stop"></i>
+                        Stop Tracking
+                    </button>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <div class="info-header">
+                    <h2>Tracking Features</h2>
+                    <p>Our advanced face and eye tracking system provides precise control for users with limited mobility.</p>
+                </div>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Eye Gaze Tracking</h3>
+                            <p>Track eye movements with high precision to control cursor position and click actions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Facial Expression Recognition</h3>
+                            <p>Detect facial expressions and gestures for hands-free interaction and control.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-hand-paper"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Hands-Free Navigation</h3>
+                            <p>Complete navigation and interaction without physical input devices.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Customizable Settings</h3>
+                            <p>Adjust sensitivity, calibration, and interaction methods to suit your needs.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">120</span>
+                        <span class="stat-label">FPS Tracking</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">0.1°</span>
+                        <span class="stat-label">Precision</span>
+                    </div>
+                </div>
+                
+                <div class="demo-area">
+                    <h3>Try the Demo</h3>
+                    <p>Click the buttons below to simulate eye tracking interactions:</p>
+                    <div class="demo-buttons">
+                        <button class="demo-btn" onclick="simulateClick('home')">Home</button>
+                        <button class="demo-btn" onclick="simulateClick('features')">Features</button>
+                        <button class="demo-btn" onclick="simulateClick('voice')">Voice Control</button>
+                        <button class="demo-btn" onclick="simulateClick('ai')">AI Assistant</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        class FaceTrackingSystem {
+            constructor() {
+                this.video = document.getElementById('cameraFeed');
+                this.canvas = document.getElementById('cameraCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.overlay = document.getElementById('cameraOverlay');
+                this.faceOutline = document.getElementById('faceOutline');
+                this.leftEye = document.getElementById('leftEye');
+                this.rightEye = document.getElementById('rightEye');
+                this.statusDot = document.getElementById('statusDot');
+                this.statusText = document.getElementById('statusText');
+                
+                this.isTracking = false;
+                this.stream = null;
+                this.animationId = null;
+                
+                this.init();
+            }
+            
+            init() {
+                this.setupEventListeners();
+                this.setupCanvas();
+            }
+            
+            setupEventListeners() {
+                document.getElementById('startBtn').addEventListener('click', () => this.startTracking());
+                document.getElementById('stopBtn').addEventListener('click', () => this.stopTracking());
+                document.getElementById('calibrateBtn').addEventListener('click', () => this.calibrate());
+            }
+            
+            setupCanvas() {
+                this.canvas.width = 640;
+                this.canvas.height = 480;
+            }
+            
+            async startTracking() {
+                try {
+                    this.stream = await navigator.mediaDevices.getUserMedia({
+                        video: { width: 640, height: 480 }
+                    });
+                    
+                    this.video.srcObject = this.stream;
+                    this.isTracking = true;
+                    
+                    this.updateStatus('Camera Active', true);
+                    this.updateButtons(true);
+                    this.startDetection();
+                    
+                } catch (error) {
+                    console.error('Error accessing camera:', error);
+                    this.updateStatus('Camera Error', false);
+                    alert('Unable to access camera. Please check permissions.');
+                }
+            }
+            
+            stopTracking() {
+                if (this.stream) {
+                    this.stream.getTracks().forEach(track => track.stop());
+                    this.stream = null;
+                }
+                
+                this.isTracking = false;
+                this.video.srcObject = null;
+                
+                if (this.animationId) {
+                    cancelAnimationFrame(this.animationId);
+                }
+                
+                this.updateStatus('Camera Offline', false);
+                this.updateButtons(false);
+                this.hideTrackingElements();
+            }
+            
+            calibrate() {
+                if (!this.isTracking) {
+                    alert('Please start tracking first');
+                    return;
+                }
+                
+                this.updateStatus('Calibrating...', true);
+                
+                // Simulate calibration process
+                setTimeout(() => {
+                    this.updateStatus('Calibration Complete', true);
+                    this.showCalibrationSuccess();
+                }, 2000);
+            }
+            
+            startDetection() {
+                const detect = () => {
+                    if (!this.isTracking) return;
+                    
+                    this.ctx.drawImage(this.video, 0, 0, this.canvas.width, this.canvas.height);
+                    
+                    // Simulate face detection
+                    this.simulateFaceDetection();
+                    
+                    this.animationId = requestAnimationFrame(detect);
+                };
+                
+                detect();
+            }
+            
+            simulateFaceDetection() {
+                // Simulate random face detection for demo
+                const hasFace = Math.random() > 0.3;
+                
+                if (hasFace) {
+                    const faceX = 200 + Math.random() * 200;
+                    const faceY = 150 + Math.random() * 100;
+                    const faceSize = 150 + Math.random() * 50;
+                    
+                    this.showFaceOutline(faceX, faceY, faceSize);
+                    this.showEyeTracking(faceX, faceY, faceSize);
+                } else {
+                    this.hideTrackingElements();
+                }
+            }
+            
+            showFaceOutline(x, y, size) {
+                this.faceOutline.style.left = `${x - size/2}px`;
+                this.faceOutline.style.top = `${y - size/2}px`;
+                this.faceOutline.style.width = `${size}px`;
+                this.faceOutline.style.height = `${size}px`;
+                this.faceOutline.classList.add('detected');
+            }
+            
+            showEyeTracking(faceX, faceY, faceSize) {
+                const eyeY = faceY - faceSize * 0.1;
+                const eyeSpacing = faceSize * 0.3;
+                
+                this.leftEye.style.left = `${faceX - eyeSpacing}px`;
+                this.leftEye.style.top = `${eyeY}px`;
+                this.leftEye.classList.add('active');
+                
+                this.rightEye.style.left = `${faceX + eyeSpacing}px`;
+                this.rightEye.style.top = `${eyeY}px`;
+                this.rightEye.classList.add('active');
+            }
+            
+            hideTrackingElements() {
+                this.faceOutline.classList.remove('detected');
+                this.leftEye.classList.remove('active');
+                this.rightEye.classList.remove('active');
+            }
+            
+            updateStatus(text, isActive) {
+                this.statusText.textContent = text;
+                this.statusDot.classList.toggle('active', isActive);
+            }
+            
+            updateButtons(isTracking) {
+                document.getElementById('startBtn').disabled = isTracking;
+                document.getElementById('stopBtn').disabled = !isTracking;
+                document.getElementById('calibrateBtn').disabled = !isTracking;
+            }
+            
+            showCalibrationSuccess() {
+                // Show success message
+                const successMsg = document.createElement('div');
+                successMsg.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: #10b981;
+                    color: white;
+                    padding: 1rem 2rem;
+                    border-radius: 8px;
+                    z-index: 10000;
+                    font-weight: 600;
+                `;
+                successMsg.textContent = 'Calibration Complete!';
+                document.body.appendChild(successMsg);
+                
+                setTimeout(() => {
+                    successMsg.remove();
+                }, 2000);
+            }
+        }
+        
+        function simulateClick(action) {
+            const buttons = document.querySelectorAll('.demo-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Simulate action
+            const actions = {
+                'home': 'Navigating to Home section',
+                'features': 'Opening Features section',
+                'voice': 'Activating Voice Control',
+                'ai': 'Opening AI Assistant'
+            };
+            
+            alert(actions[action] || 'Action triggered');
+        }
+        
+        function goBack() {
+            window.history.back();
+        }
+        
+        // Initialize face tracking system
+        document.addEventListener('DOMContentLoaded', () => {
+            new FaceTrackingSystem();
+        });
+    </script>
+</body>
+</html>

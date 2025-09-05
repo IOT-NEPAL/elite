@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sewa Sathi - AI Assistant | AccessiVerse</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="static/css/main.css">
+    <link rel="stylesheet" href="static/css/ai-assistant.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .ai-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .ai-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+        
+        .ai-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .ai-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .chat-container {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chat-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .chat-title .avatar {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .chat-title h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .chat-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: 500px;
+        }
+        
+        .message {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            animation: messageSlide 0.5s ease;
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        
+        .message.bot .message-avatar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .message.user .message-avatar {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .message.bot .message-content {
+            background: #f3f4f6;
+            color: #374151;
+        }
+        
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .typing-indicator.show {
+            display: flex;
+        }
+        
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+            padding: 1rem 1.5rem;
+            background: #f3f4f6;
+            border-radius: 20px;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #9ca3af;
+            border-radius: 50%;
+            animation: typingDot 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        .chat-input {
+            padding: 1.5rem;
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .message-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .message-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .voice-btn, .send-btn {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+        
+        .voice-btn {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+        
+        .voice-btn:hover {
+            background: #e5e7eb;
+            transform: scale(1.05);
+        }
+        
+        .voice-btn.recording {
+            background: #ef4444;
+            color: white;
+            animation: recordingPulse 1s infinite;
+        }
+        
+        .send-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes typingDot {
+            0%, 60%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            30% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes recordingPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .ai-container {
+                padding: 1rem;
+            }
+            
+            .ai-header h1 {
+                font-size: 2rem;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+            
+            .chat-input {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .message-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i> Back to AccessiVerse
+    </button>
+    
+    <div class="ai-container">
+        <div class="ai-header">
+            <h1><i class="fas fa-robot"></i> Sewa Sathi</h1>
+            <p>Your intelligent AI assistant for accessibility support and guidance</p>
+        </div>
+        
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <div class="avatar">SS</div>
+                    <div>
+                        <h2>Sewa Sathi</h2>
+                        <div class="chat-status">
+                            <div class="status-dot"></div>
+                            <span>Online • Ready to help</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-avatar">SS</div>
+                    <div class="message-content">
+                        Namaste! I am Sewa Sathi, your AI assistant designed by UNI-Elite for the National Hackathon project. I'm here to help you with accessibility needs and provide support. You can type or speak to me!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="message-avatar">SS</div>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" class="message-input" id="messageInput" placeholder="Type your message or use voice..." autocomplete="off">
+                <button class="voice-btn" id="voiceBtn" title="Voice input">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="send-btn" id="sendBtn" title="Send message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        class SewaSathiChat {
+            constructor() {
+                this.isTyping = false;
+                this.isRecording = false;
+                this.recognition = null;
+                this.synthesis = window.speechSynthesis;
+                this.init();
+            }
+            
+            init() {
+                this.setupVoiceRecognition();
+                this.setupEventListeners();
+                this.addWelcomeMessage();
+            }
+            
+            setupVoiceRecognition() {
+                if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    this.recognition = new SpeechRecognition();
+                    this.recognition.continuous = false;
+                    this.recognition.interimResults = false;
+                    this.recognition.lang = 'en-US';
+                    
+                    this.recognition.onstart = () => {
+                        this.isRecording = true;
+                        this.updateVoiceButton();
+                    };
+                    
+                    this.recognition.onresult = (event) => {
+                        const transcript = event.results[0][0].transcript;
+                        document.getElementById('messageInput').value = transcript;
+                        this.sendMessage();
+                    };
+                    
+                    this.recognition.onerror = (event) => {
+                        console.error('Voice recognition error:', event.error);
+                        this.isRecording = false;
+                        this.updateVoiceButton();
+                    };
+                    
+                    this.recognition.onend = () => {
+                        this.isRecording = false;
+                        this.updateVoiceButton();
+                    };
+                }
+            }
+            
+            setupEventListeners() {
+                const messageInput = document.getElementById('messageInput');
+                const sendBtn = document.getElementById('sendBtn');
+                const voiceBtn = document.getElementById('voiceBtn');
+                
+                messageInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.sendMessage();
+                    }
+                });
+                
+                sendBtn.addEventListener('click', () => this.sendMessage());
+                voiceBtn.addEventListener('click', () => this.toggleVoiceRecording());
+            }
+            
+            addWelcomeMessage() {
+                setTimeout(() => {
+                    this.addBotMessage("I can help you with:\n• Accessibility guidance\n• Voice control assistance\n• Navigation support\n• General questions\n\nHow can I assist you today?");
+                }, 1000);
+            }
+            
+            async sendMessage() {
+                const messageInput = document.getElementById('messageInput');
+                const message = messageInput.value.trim();
+                
+                if (!message) return;
+                
+                this.addUserMessage(message);
+                messageInput.value = '';
+                
+                this.showTyping();
+                
+                try {
+                    const response = await this.getBotResponse(message);
+                    setTimeout(() => {
+                        this.hideTyping();
+                        this.addBotMessage(response);
+                    }, 1500);
+                } catch (error) {
+                    this.hideTyping();
+                    this.addBotMessage("I apologize, but I'm experiencing some technical difficulties. Please try again in a moment.");
+                }
+            }
+            
+            async getBotResponse(message) {
+                // Simulate API call to Sewa Sathi backend
+                const responses = [
+                    "I understand you're asking about accessibility. Let me help you with that!",
+                    "That's a great question! Here's what I can suggest for your accessibility needs...",
+                    "I'm here to support you. Let me provide some guidance on that topic.",
+                    "Thank you for reaching out! I'd be happy to help you with accessibility solutions.",
+                    "I understand your concern. Here are some ways I can assist you with accessibility features."
+                ];
+                
+                // Simple keyword-based responses for demo
+                if (message.toLowerCase().includes('voice')) {
+                    return "Voice control is one of our key features! You can use voice commands to navigate the platform, control accessibility settings, and interact with content. Try saying 'go home' or 'enable voice control'.";
+                } else if (message.toLowerCase().includes('accessibility')) {
+                    return "AccessiVerse offers comprehensive accessibility features including voice control, text-to-speech, face tracking, high contrast mode, large text, and screen reader support. Which feature would you like to know more about?";
+                } else if (message.toLowerCase().includes('help')) {
+                    return "I'm here to help! You can ask me about:\n• Voice control features\n• Accessibility settings\n• Navigation assistance\n• General support\n\nWhat specific help do you need?";
+                } else {
+                    return responses[Math.floor(Math.random() * responses.length)];
+                }
+            }
+            
+            addUserMessage(message) {
+                const chatMessages = document.getElementById('chatMessages');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message user';
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">U</div>
+                    <div class="message-content">${message}</div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                this.scrollToBottom();
+            }
+            
+            addBotMessage(message) {
+                const chatMessages = document.getElementById('chatMessages');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message bot';
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">SS</div>
+                    <div class="message-content">${message.replace(/\n/g, '<br>')}</div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                this.scrollToBottom();
+                this.speak(message);
+            }
+            
+            showTyping() {
+                this.isTyping = true;
+                document.getElementById('typingIndicator').classList.add('show');
+                this.scrollToBottom();
+            }
+            
+            hideTyping() {
+                this.isTyping = false;
+                document.getElementById('typingIndicator').classList.remove('show');
+            }
+            
+            toggleVoiceRecording() {
+                if (!this.recognition) {
+                    alert('Voice recognition not supported in this browser');
+                    return;
+                }
+                
+                if (this.isRecording) {
+                    this.recognition.stop();
+                } else {
+                    this.recognition.start();
+                }
+            }
+            
+            updateVoiceButton() {
+                const voiceBtn = document.getElementById('voiceBtn');
+                if (this.isRecording) {
+                    voiceBtn.classList.add('recording');
+                    voiceBtn.innerHTML = '<i class="fas fa-stop"></i>';
+                } else {
+                    voiceBtn.classList.remove('recording');
+                    voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                }
+            }
+            
+            speak(text) {
+                if (this.synthesis.speaking) {
+                    this.synthesis.cancel();
+                }
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1.0;
+                utterance.volume = 0.8;
+                this.synthesis.speak(utterance);
+            }
+            
+            scrollToBottom() {
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+        
+        function goBack() {
+            window.history.back();
+        }
+        
+        // Initialize chat when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new SewaSathiChat();
+        });
+    </script>
+</body>
+</html>

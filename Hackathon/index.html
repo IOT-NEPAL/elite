@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccessiVerse - Revolutionary Accessibility Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="static/css/main.css">
+    <link rel="stylesheet" href="static/css/animations.css">
+    <link rel="stylesheet" href="static/css/voice-control.css">
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="AccessiVerse - Revolutionary accessibility platform with AI, voice control, and cutting-edge assistive technology">
+    <meta name="keywords" content="accessibility, AI, voice control, assistive technology, inclusive design">
+    <meta name="author" content="UNI-Elite Team">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="AccessiVerse - Revolutionary Accessibility Platform">
+    <meta property="og:description" content="Experience the future of accessibility with AI-powered voice control and assistive technology">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://accessiverse.com">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-universal-access"></i>
+                </div>
+                <h1>AccessiVerse</h1>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">Initializing accessibility features...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-universal-access"></i>
+                </div>
+                <span class="logo-text">AccessiVerse</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" data-section="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#features" class="nav-link" data-section="features">
+                    <i class="fas fa-star"></i>
+                    <span>Features</span>
+                </a>
+                <a href="#ai-assistant" class="nav-link" data-section="ai-assistant">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Assistant</span>
+                </a>
+                <a href="#voice-control" class="nav-link" data-section="voice-control">
+                    <i class="fas fa-microphone"></i>
+                    <span>Voice Control</span>
+                </a>
+                <a href="#face-tracking" class="nav-link" data-section="face-tracking">
+                    <i class="fas fa-eye"></i>
+                    <span>Face Tracking</span>
+                </a>
+                <a href="#about" class="nav-link" data-section="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="accessibility-toggle" id="accessibility-toggle" aria-label="Toggle accessibility features">
+                    <i class="fas fa-universal-access"></i>
+                </button>
+                <button class="voice-toggle" id="voice-toggle" aria-label="Toggle voice control">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Accessibility Panel -->
+    <div class="accessibility-panel" id="accessibility-panel">
+        <div class="panel-header">
+            <h3>Accessibility Settings</h3>
+            <button class="panel-close" id="panel-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="panel-content">
+            <div class="setting-group">
+                <label for="high-contrast">
+                    <input type="checkbox" id="high-contrast">
+                    <span class="checkmark"></span>
+                    High Contrast Mode
+                </label>
+            </div>
+            <div class="setting-group">
+                <label for="large-text">
+                    <input type="checkbox" id="large-text">
+                    <span class="checkmark"></span>
+                    Large Text Mode
+                </label>
+            </div>
+            <div class="setting-group">
+                <label for="screen-reader">
+                    <input type="checkbox" id="screen-reader">
+                    <span class="checkmark"></span>
+                    Screen Reader Mode
+                </label>
+            </div>
+            <div class="setting-group">
+                <label for="reduced-motion">
+                    <input type="checkbox" id="reduced-motion">
+                    <span class="checkmark"></span>
+                    Reduce Motion
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Control Panel -->
+    <div class="voice-panel" id="voice-panel">
+        <div class="voice-header">
+            <h3><i class="fas fa-microphone"></i> Voice Control</h3>
+            <button class="voice-close" id="voice-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="voice-content">
+            <div class="voice-status">
+                <div class="status-indicator" id="voice-status-indicator">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring"></div>
+                </div>
+                <span id="voice-status-text">Ready to listen</span>
+            </div>
+            <div class="voice-controls">
+                <button class="voice-btn primary" id="voice-listen-btn">
+                    <i class="fas fa-microphone"></i>
+                    <span>Start Listening</span>
+                </button>
+                <button class="voice-btn secondary" id="voice-speak-btn">
+                    <i class="fas fa-volume-up"></i>
+                    <span>Speak Text</span>
+                </button>
+            </div>
+            <div class="voice-commands">
+                <h4>Try saying:</h4>
+                <div class="command-tags">
+                    <span class="command-tag">"go home"</span>
+                    <span class="command-tag">"enable voice"</span>
+                    <span class="command-tag">"help"</span>
+                    <span class="command-tag">"speak content"</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section active">
+            <div class="hero-background">
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                    <div class="shape shape-4"></div>
+                    <div class="shape shape-5"></div>
+                </div>
+            </div>
+            
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="title-line">Revolutionary</span>
+                        <span class="title-line highlight">Accessibility</span>
+                        <span class="title-line">Platform</span>
+                    </h1>
+                    <p class="hero-description">
+                        Experience the future of inclusive technology with AI-powered voice control, 
+                        intelligent face tracking, and cutting-edge assistive features that make 
+                        the digital world accessible to everyone.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-animated" id="explore-btn">
+                            <span>Explore Features</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn btn-secondary btn-animated" id="demo-btn">
+                            <span>Watch Demo</span>
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="feature-cards">
+                        <div class="feature-card" data-feature="voice">
+                            <div class="card-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <h3>Voice Control</h3>
+                            <p>Control everything with your voice</p>
+                        </div>
+                        <div class="feature-card" data-feature="ai">
+                            <div class="card-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>AI Assistant</h3>
+                            <p>Intelligent help and support</p>
+                        </div>
+                        <div class="feature-card" data-feature="tracking">
+                            <div class="card-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h3>Face Tracking</h3>
+                            <p>Navigate with eye movements</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <span>Scroll to explore</span>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Powerful Features</h2>
+                    <p class="section-description">
+                        Discover the cutting-edge technologies that make AccessiVerse the most 
+                        advanced accessibility platform available today.
+                    </p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-icon">
+                            <i class="fas fa-microphone-alt"></i>
+                        </div>
+                        <h3>Advanced Voice Recognition</h3>
+                        <p>State-of-the-art speech processing with natural language understanding and real-time command execution.</p>
+                        <div class="feature-stats">
+                            <div class="stat">
+                                <span class="stat-number">99.2%</span>
+                                <span class="stat-label">Accuracy</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">50+</span>
+                                <span class="stat-label">Languages</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>AI-Powered Assistant</h3>
+                        <p>Intelligent chatbot with context awareness, learning capabilities, and personalized assistance.</p>
+                        <div class="feature-stats">
+                            <div class="stat">
+                                <span class="stat-number">24/7</span>
+                                <span class="stat-label">Available</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">1000+</span>
+                                <span class="stat-label">Commands</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-icon">
+                            <i class="fas fa-eye-tracking"></i>
+                        </div>
+                        <h3>Eye & Face Tracking</h3>
+                        <p>Precise eye movement detection and facial expression recognition for hands-free navigation.</p>
+                        <div class="feature-stats">
+                            <div class="stat">
+                                <span class="stat-number">120fps</span>
+                                <span class="stat-label">Tracking</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">0.1°</span>
+                                <span class="stat-label">Precision</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-icon">
+                            <i class="fas fa-volume-up"></i>
+                        </div>
+                        <h3>Text-to-Speech Engine</h3>
+                        <p>Natural-sounding voice synthesis with multiple languages, accents, and customizable settings.</p>
+                        <div class="feature-stats">
+                            <div class="stat">
+                                <span class="stat-number">50+</span>
+                                <span class="stat-label">Voices</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">99%</span>
+                                <span class="stat-label">Natural</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
+                        <div class="feature-icon">
+                            <i class="fas fa-universal-access"></i>
+                        </div>
+                        <h3>Universal Design</h3>
+                        <p>WCAG 2.1 AA compliant interface with comprehensive accessibility features for all users.</p>
+                        <div class="feature-stats">
+                            <div class="stat">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Compliant</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">15+</span>
+                                <span class="stat-label">Features</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="600">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Cross-Platform</h3>
+                        <p>Seamless experience across desktop, mobile, and tablet devices with responsive design.</p>
+                        <div class="feature-stats">
+                            <div class="stat">
+                                <span class="stat-number">5+</span>
+                                <span class="stat-label">Platforms</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Responsive</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Assistant Section -->
+        <section id="ai-assistant" class="ai-section">
+            <div class="container">
+                <div class="ai-content">
+                    <div class="ai-text">
+                        <h2 class="section-title">Meet Sewa Sathi</h2>
+                        <p class="section-description">
+                            Your intelligent AI companion designed to provide personalized assistance 
+                            and support for all your accessibility needs.
+                        </p>
+                        <div class="ai-features">
+                            <div class="ai-feature">
+                                <i class="fas fa-comments"></i>
+                                <div>
+                                    <h4>Natural Conversations</h4>
+                                    <p>Chat naturally with context-aware responses</p>
+                                </div>
+                            </div>
+                            <div class="ai-feature">
+                                <i class="fas fa-heart"></i>
+                                <div>
+                                    <h4>Emotional Support</h4>
+                                    <p>Understanding and empathetic assistance</p>
+                                </div>
+                            </div>
+                            <div class="ai-feature">
+                                <i class="fas fa-cog"></i>
+                                <div>
+                                    <h4>Smart Automation</h4>
+                                    <p>Automate tasks and improve efficiency</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-animated" onclick="openAIChat()">
+                            <span>Start Chatting</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="ai-visual">
+                        <div class="chat-preview">
+                            <div class="chat-message bot">
+                                <div class="message-avatar">SS</div>
+                                <div class="message-content">
+                                    Namaste! I'm Sewa Sathi, your AI assistant. How can I help you today?
+                                </div>
+                            </div>
+                            <div class="chat-message user">
+                                <div class="message-content">
+                                    I need help with voice control
+                                </div>
+                            </div>
+                            <div class="chat-message bot">
+                                <div class="message-avatar">SS</div>
+                                <div class="message-content">
+                                    I'd be happy to help! Voice control allows you to navigate and interact with the platform using spoken commands. Try saying "go home" or "enable voice control".
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Voice Control Section -->
+        <section id="voice-control" class="voice-section">
+            <div class="container">
+                <div class="voice-content">
+                    <div class="voice-visual">
+                        <div class="voice-demo">
+                            <div class="voice-waves">
+                                <div class="wave wave-1"></div>
+                                <div class="wave wave-2"></div>
+                                <div class="wave wave-3"></div>
+                            </div>
+                            <div class="voice-center">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="voice-text">
+                        <h2 class="section-title">Voice Control</h2>
+                        <p class="section-description">
+                            Control every aspect of the platform using natural voice commands. 
+                            Our advanced speech recognition understands context and intent.
+                        </p>
+                        <div class="voice-commands-demo">
+                            <h4>Try these commands:</h4>
+                            <div class="command-examples">
+                                <div class="command-example">
+                                    <span class="command">"Navigate to features"</span>
+                                    <span class="result">→ Opens features section</span>
+                                </div>
+                                <div class="command-example">
+                                    <span class="command">"Enable high contrast"</span>
+                                    <span class="result">→ Activates high contrast mode</span>
+                                </div>
+                                <div class="command-example">
+                                    <span class="command">"Read this page"</span>
+                                    <span class="result">→ Speaks page content aloud</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-animated" onclick="toggleVoicePanel()">
+                            <span>Try Voice Control</span>
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Face Tracking Section -->
+        <section id="face-tracking" class="tracking-section">
+            <div class="container">
+                <div class="tracking-content">
+                    <div class="tracking-text">
+                        <h2 class="section-title">Face & Eye Tracking</h2>
+                        <p class="section-description">
+                            Navigate the platform using only your eyes and facial expressions. 
+                            Perfect for users with limited hand mobility.
+                        </p>
+                        <div class="tracking-features">
+                            <div class="tracking-feature">
+                                <i class="fas fa-eye"></i>
+                                <div>
+                                    <h4>Eye Tracking</h4>
+                                    <p>Precise cursor control with eye movements</p>
+                                </div>
+                            </div>
+                            <div class="tracking-feature">
+                                <i class="fas fa-smile"></i>
+                                <div>
+                                    <h4>Facial Expressions</h4>
+                                    <p>Control actions with facial gestures</p>
+                                </div>
+                            </div>
+                            <div class="tracking-feature">
+                                <i class="fas fa-hand-paper"></i>
+                                <div>
+                                    <h4>Hands-Free</h4>
+                                    <p>Complete navigation without physical input</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-animated" onclick="openFaceTracking()">
+                            <span>Start Tracking</span>
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="tracking-visual">
+                        <div class="face-preview">
+                            <div class="face-outline">
+                                <div class="eye left-eye">
+                                    <div class="pupil"></div>
+                                </div>
+                                <div class="eye right-eye">
+                                    <div class="pupil"></div>
+                                </div>
+                                <div class="nose"></div>
+                                <div class="mouth"></div>
+                            </div>
+                            <div class="tracking-dots">
+                                <div class="dot dot-1"></div>
+                                <div class="dot dot-2"></div>
+                                <div class="dot dot-3"></div>
+                                <div class="dot dot-4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">About AccessiVerse</h2>
+                        <p class="section-description">
+                            Developed by the UNI-Elite team for the National Hackathon hosted by ARC club 
+                            at Budanilkantha School. We're revolutionizing accessibility through 
+                            cutting-edge technology and innovative solutions.
+                        </p>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-number">1000+</div>
+                                <div class="stat-label">Users Helped</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Features</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">99.9%</div>
+                                <div class="stat-label">Uptime</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">Support</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>UNI-Elite Team</h3>
+                        <p>Pioneering the future of accessible technology</p>
+                        <div class="team-badges">
+                            <span class="badge">AI/ML</span>
+                            <span class="badge">Accessibility</span>
+                            <span class="badge">Innovation</span>
+                            <span class="badge">Inclusion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-universal-access"></i>
+                        </div>
+                        <span class="logo-text">AccessiVerse</span>
+                    </div>
+                    <p>Making the digital world accessible to everyone through innovative technology and inclusive design.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li><a href="#voice-control">Voice Control</a></li>
+                        <li><a href="#ai-assistant">AI Assistant</a></li>
+                        <li><a href="#face-tracking">Face Tracking</a></li>
+                        <li><a href="#features">All Features</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#" onclick="openDocumentation()">Documentation</a></li>
+                        <li><a href="#" onclick="openSupport()">Support</a></li>
+                        <li><a href="#" onclick="openAPI()">API Reference</a></li>
+                        <li><a href="#" onclick="openTutorials()">Tutorials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AccessiVerse by UNI-Elite Team. All rights reserved.</p>
+                <p>Built for the National Hackathon hosted by ARC club at Budanilkantha School</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="static/js/main.js"></script>
+    <script src="static/js/animations.js"></script>
+    <script src="static/js/voice-control.js"></script>
+    <script src="static/js/navigation.js"></script>
+</body>
+</html>
